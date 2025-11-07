@@ -1,7 +1,6 @@
 import React, { useEffect, useState } from "react";
 import { useParams, useNavigate } from "react-router-dom";
-import axios from "axios";
-
+import api from "../../axios/axios";
 const EditCategory = () => {
   const { id } = useParams(); 
   const navigate = useNavigate();
@@ -12,7 +11,7 @@ const EditCategory = () => {
   useEffect(() => {
     async function fetchCategory() {
       try {
-        const res = await axios.get(`http://localhost:3000/categories/${id}`);
+        const res = await api.get(`/categories/${id}`);
         setName(res.data.name);
       } catch (error) {
         console.error("Error fetching category:", error);
@@ -31,7 +30,7 @@ const EditCategory = () => {
     if (!name.trim()) return alert("Please enter a category name");
 
     try {
-      await axios.put(`http://localhost:3000/admin/categories/${id}`, { name });
+      await api.put(`/admin/categories/${id}`, { name });
       alert("Category updated successfully!");
       navigate("/adminDashboard/categories"); // redirect back
     } catch (error) {
@@ -41,6 +40,8 @@ const EditCategory = () => {
 
   if (loading) return <p className="p-6">Loading category...</p>;
 
+
+  
   return (
     <div className="p-6 max-w-2xl mx-auto">
       <h2 className="text-2xl font-bold mb-4">Edit Category</h2>

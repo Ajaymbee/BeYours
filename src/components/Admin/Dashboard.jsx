@@ -28,7 +28,7 @@ const Dashboard = () => {
   return (
      <div className="flex h-screen bg-gray-100">
       {/* Sidebar */}
-      <aside className="w-64 bg-gray-800 text-white flex flex-col">
+      <aside className="w-64 bg-black text-white flex flex-col">
         <h2 className="text-xl font-bold text-center p-4 border-b border-gray-700">
           Admin Panel
         </h2>
@@ -39,15 +39,15 @@ const Dashboard = () => {
           <Link to={"/adminDashboard/categories"} className="hover:bg-gray-700 px-3 py-2 rounded">
             Categories
           </Link>
-          <a href="#" className="hover:bg-gray-700 px-3 py-2 rounded">
+          <Link to={"/adminDashboard/products"} className="hover:bg-gray-700 px-3 py-2 rounded">
             Products
-          </a>
-          <a href="#" className="hover:bg-gray-700 px-3 py-2 rounded">
-            Orders
-          </a>
-          <a href="#" className="hover:bg-gray-700 px-3 py-2 rounded">
+          </Link>
+          <Link to={"/adminDashboard/users"} className="hover:bg-gray-700 px-3 py-2 rounded">
             Users
-          </a>
+          </Link>
+          <Link to={"/adminDashboard/orders"} className="hover:bg-gray-700 px-3 py-2 rounded">
+            Orders
+          </Link>
         </nav>
       </aside>
 
@@ -56,7 +56,7 @@ const Dashboard = () => {
         {/* Navbar */}
         <header className="bg-white shadow-md h-16 flex items-center justify-between px-6">
           <h1 className="text-xl font-semibold">B E Y O U R S </h1>
-          <button onClick={handleLogout} className="bg-red-500 text-white px-4 py-2 rounded hover:bg-red-600">
+          <button onClick={handleLogout} className="bg-black text-white px-4 py-2 rounded hover:bg-red-600">
             Logout
           </button>
         </header>

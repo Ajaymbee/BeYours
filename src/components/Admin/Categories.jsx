@@ -1,6 +1,7 @@
-import axios from "axios";
-import React, { useState, useEffect } from "react";
-import { Link } from "react-router-dom";
+import React, { useState, useEffect  } from "react";
+import { Link, useParams, useNavigate } from "react-router-dom";
+import api from "../../axios/axios";
+
 
 
 const Categories = () => {
@@ -9,13 +10,16 @@ const Categories = () => {
   const [loading, setLoading] = useState(false);
   const [editId, setEditId] = useState(null);
 
+  const { id } = useParams();
+  const navigate = useNavigate();
+
    useEffect(() => {
     fetchCategories();
   }, []);
 
   async function fetchCategories() {
     try {
-      const res = await axios.get("http://localhost:3000/admin/categories", { withCredentials: true })
+      const res = await api.get("admin/categories", { withCredentials: true })
       setCategories(res.data.categories)
       console.log(res.data.categories);
       
@@ -32,7 +36,7 @@ const Categories = () => {
     if (!name)
       return alert("please enter a category name")
     try {
-      const res=await axios.post("http://localhost:3000/admin/categories",
+      const res=await api.post("/admin/categories",
         { name },
         { withCredentials: true }
       );
@@ -49,37 +53,20 @@ const Categories = () => {
     }
   }
 
-//update category
-
-  async function updateCategory(e) {
-    e.preventDefault();
-
-    if (!name) return alert("please enter category name");
-
-    try {
-      const res = await axios.post(`http://localhost:3000/admin/categories/${editId}`,
-        { name },
-        { withCredentials: true }
-      );
-      setEditId(null);
-      setName("")
-      fetchCategories();
-      
-        
-    } catch (error) {
-      console.error(error);
-      
-    }
-
-  }
 
 
   //delete categories
-  async function deleteCategory(e) {
-    e.preventDefault();
+  async function deleteCategory(id) {
+    
     try {
+      console.log("in try");
+      
+      const res = await api.delete(`/admin/categories/${id}`,{withCredentials:true})
+      window.confirm("are u sure");
+      fetchCategories();
       
     } catch (error) {
+      console.log(error);
       
     }
   }
@@ -108,13 +95,13 @@ const Categories = () => {
           
         <ul className="space-y-3">
           {categories.map((cat) => (
-            <li key={cat.id} className="flex items-center justify-between border p-3 rounded-lg">
+            <li key={cat.id || cat._id} className="flex items-center justify-between border p-3 rounded-lg">
             <span className="font-medium">{cat.name}</span>
             <div className="flex gap-2">
               <Link to={`/adminDashboard/edit/${cat._id}`} className="bg-yellow-500 text-white px-3 py-1 rounded hover:bg-yellow-600">
                 Edit
               </Link>
-              <button className="bg-red-500 text-white px-3 py-1 rounded hover:bg-red-600">
+              <button  onClick={()=>deleteCategory(cat._id)} className="bg-red-500 text-white px-3 py-1 rounded hover:bg-red-600">
                 Delete
               </button>
             </div>
